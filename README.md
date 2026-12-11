@@ -2,7 +2,7 @@
 
 纯前端实现的 3D 粒子圣诞树动画与自定义贺卡生成器，基于 **Three.js + 自定义 GLSL 着色器 + WebCodecs**。无需后端服务器、零外链依赖，支持浏览器本地离线打开、实时编辑自定义内容，并支持**逐帧离线渲染导出高清 MP4（720P–4K，不掉帧）**。
 
-> 在线预览（GitHub Pages）：https://slowly-77.github.io/particle-christmas-tree/
+> 在线预览（GitHub Pages）：https://slowly-m.github.io/particle-christmas-tree/
 
 ## ✨ 核心特性
 
