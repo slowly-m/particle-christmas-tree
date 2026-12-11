@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>圣诞树 · 粒子贺卡工作室</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="app">
+  <!-- 预览区 -->
+  <section class="stage-col">
+    <div class="stage" id="stage">
+      <canvas id="gl"></canvas>
+      <canvas id="overlay"></canvas>
+      <div class="stage-bar" id="stageBar">
+        <button class="bar-btn" id="btnPlay" title="暂停/播放">暂停</button>
+        <input type="range" id="scrub" min="0" max="25" step="0.01" value="0" />
+        <span class="bar-time" id="barTime">0:00</span>
+        <button class="bar-btn" id="btnFsBar" title="全屏">全屏</button>
+      </div>
+      <div class="render-mask" id="renderMask">
+        <div class="rm-box">
+          <div class="rm-title">正在逐帧渲染…</div>
+          <div class="rm-progress"><i id="rmBar"></i></div>
+          <div class="rm-info" id="rmInfo">0%</div>
+          <button class="btn ghost" id="btnCancel">取消</button>
+        </div>
+      </div>
+    </div>
+    <p class="tip">预览与导出使用同一套时间轴，导出为逐帧离线渲染，不掉帧。</p>
+  </section>
+
+  <!-- 编辑面板 -->
+  <section class="panel">
+    <div class="p-head">
+      <h1>圣诞树</h1>
+      <div class="p-actions">
+        <button class="btn sm primary" id="btnReplay">重播</button>
+        <button class="btn sm" id="btnFull">全屏</button>
+      </div>
+    </div>
+
+    <div class="row">
+      <input class="field grow" id="inName" maxlength="12" placeholder="你的名字" />
+      <button class="btn avatar-btn" id="btnAvatar" title="上传头像（自动裁成圆形）">
+        <span class="av-thumb" id="avThumb">+</span><span id="avText">头像</span><i class="av-x" id="btnAvClear" title="移除头像" hidden>×</i>
+      </button>
+      <input type="file" id="fileAvatar" accept="image/*" hidden />
+    </div>
+    <input class="field" id="inMsg" maxlength="30" placeholder="祝福语" />
+    <input class="field" id="inSub" maxlength="20" placeholder="副标题（如：圣诞快乐 · 2026）" />
+
+    <div class="label">颜色</div>
+    <div class="chips" id="chips"></div>
+
+    <div class="row">
+      <label class="lbl">背景</label>
+      <div class="select-wrap grow">
+        <select id="selBg" class="field">
+          <option value="0">极光雪原</option>
+          <option value="1">月夜松林</option>
+          <option value="2">星河幻境</option>
+          <option value="3">粉紫暮光</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="toggles">
+      <label class="tg"><input type="checkbox" id="tgFirework" /><span>烟花</span></label>
+      <label class="tg"><input type="checkbox" id="tgMeteor" /><span>流星</span></label>
+      <label class="tg"><input type="checkbox" id="tgSnow" /><span>飘雪</span></label>
+      <label class="tg"><input type="checkbox" id="tgGreet" /><span>头像祝福</span></label>
+      <label class="tg"><input type="checkbox" id="tgSleigh" /><span>麋鹿雪橇</span></label>
+      <label class="tg"><input type="checkbox" id="tgCode" /><span>代码背景</span></label>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="label">渲染导出</div>
+    <div class="grid3">
+      <div class="select-wrap"><select id="selRes" class="field">
+        <option value="720">720P</option>
+        <option value="1080" selected>1080P</option>
+        <option value="1440">2K</option>
+        <option value="2160">4K</option>
+      </select></div>
+      <div class="select-wrap"><select id="selFps" class="field">
+        <option value="30">30 帧</option>
+        <option value="60">60 帧</option>
+      </select></div>
+      <div class="select-wrap"><select id="selDur" class="field">
+        <option value="15">15 秒</option>
+        <option value="20">20 秒</option>
+        <option value="25" selected>25 秒</option>
+        <option value="30">30 秒</option>
+        <option value="40">40 秒</option>
+      </select></div>
+    </div>
+    <button class="btn primary wide" id="btnExport">渲染并下载 MP4</button>
+    <div class="status" id="status"></div>
+  </section>
+</div>
+
+<script src="lib/three.min.js"></script>
+<script src="lib/mp4-muxer.js"></script>
+<script src="js/util.js"></script>
+<script src="js/shaders.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/overlay.js"></script>
+<script src="js/exporter.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
